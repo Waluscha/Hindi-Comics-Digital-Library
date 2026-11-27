@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Comics</title>
+</head>
+
+<body>
+
+    <h1>Search Your Comics</h1>
+
+    <form method="GET" action="/search">
+        <input
+            type="text"
+            name="q"
+            placeholder="Enter Hindi or English title..."
+            value="{{ query }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    <h2>Collection Results</h2>
+
+    {% if comics %}
+
+        {% for comic in comics %}
+
+            <div>
+                <h3>{{ comic['title_hindi'] }}</h3>
+
+                <p>English Title: {{ comic['title_english'] or 'Not provided' }}</p>
+
+                <p>Publisher: {{ comic['publisher_name'] or 'Not provided' }}</p>
+
+                <p>Series: {{ comic['series'] or 'Not provided' }}</p>
+
+                <p>Character: {{ comic['character'] or 'Not provided' }}</p>
+
+                <p>Issue Number: {{ comic['issue_number'] or 'Not provided' }}</p>
+
+                <p>Publication Year: {{ comic['publication_year'] or 'Not provided' }}</p>
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No comics found. Try another search!</p>
+
+    {% endif %}
+
+    <a href="/">Back to Home</a>
+
+    <br><br>
+
+    <a href="/add">Add Another Comic</a>
+
+</body>
+</html>

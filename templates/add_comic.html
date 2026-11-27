@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Comic</title>
+</head>
+<body>
+
+    <h1>Add a New Comic</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Hindi Title *</label><br>
+        <input type="text" name="title_hindi" required>
+        <br><br>
+
+        <label>English Title</label><br>
+        <input type="text" name="title_english">
+        <br><br>
+
+        <label>English Transliteration</label><br>
+        <input type="text" name="transliteration">
+        <br><br>
+
+        <label>Publisher</label><br>
+        <input type="text" name="publisher">
+        <br><br>
+
+        <label>Series</label><br>
+        <input type="text" name="series">
+        <br><br>
+
+        <label>Character</label><br>
+        <input type="text" name="character">
+        <br><br>
+
+        <label>Issue Number</label><br>
+        <input type="text" name="issue_number">
+        <br><br>
+
+        <label>Publication Year</label><br>
+        <input type="number" name="publication_year">
+        <br><br>
+
+        <button type="submit">Save Comic</button>
+
+    </form>
+
+    <br>
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
